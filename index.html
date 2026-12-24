@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti ♥</title>
+  <style>
+    :root {
+      --bg: #fff8f9;
+      --surface: #ffffff;
+      --text: #2b2124;
+      --muted: #6e5a60;
+      --accent: #e11d48;
+      --accent-dark: #be123c;
+      --border: #f3d5dc;
+      --shadow: 0 10px 30px rgba(225, 29, 72, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffe4e6 0%, #fff1f2 55%, #fce7f3 100%);
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-content {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .highlight {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.25);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: -1.5rem auto 3rem;
+      padding: 0 1.25rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .letter p + p {
+      margin-top: 1rem;
+    }
+
+    .signature {
+      margin-top: 1.5rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .reasons {
+      list-style: none;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .reasons li {
+      background-color: #fff5f7;
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1rem;
+      border-radius: 0 12px 12px 0;
+    }
+
+    code {
+      background-color: #fdf2f8;
+      padding: 0.15rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Un rincón hecho con cariño</p>
+      <h1>Feliz día, <span class="highlight">mi amor</span></h1>
+      <p class="subtitle">
+        Hice esta pequeña página para recordarte lo importante que eres para mí y lo mucho que disfruto cada momento a tu lado.
+      </p>
+      <a href="#carta" class="btn">Leer mi carta</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="carta" class="card letter">
+      <h2>Para ti</h2>
+      <p>
+        Gracias por las risas, por la paciencia, por los planes improvisados y por hacer que los días comunes se sientan especiales.
+      </p>
+      <p>
+        Puedes editar este texto fácilmente desde el archivo <strong>index.html</strong> para agregar una anécdota, una fecha importante o lo que quieras decirle hoy.
+      </p>
+      <p class="signature">Con todo mi cariño ♥</p>
+    </section>
+
+    <section class="card">
+      <h2>Algunas cosas que amo de ti</h2>
+      <ul class="reasons">
+        <li><strong>Tu forma de ser:</strong> Siempre logras sacarme una sonrisa incluso en los días pesados.</li>
+        <li><strong>Nuestros momentos:</strong> Las pláticas largas, las canciones y cada recuerdo juntos.</li>
+        <li><strong>Tu apoyo:</strong> Estar ahí cuando más lo necesito hace toda la diferencia.</li>
+      </ul>
+    </section>
+
+    <section class="card gallery-note">
+      <h2>Nuestros recuerdos</h2>
+      <p>
+        Si quieres poner fotos en tu GitHub Pages, crea una carpeta llamada <code>img</code>, sube tus fotos ahí (por ejemplo <code>foto1.jpg</code>) y agrégala con una etiqueta <code>&lt;img src="img/foto1.jpg" alt="Nosotros"&gt;</code>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Hecho con ♥ para ti</p>
+  </footer>
+</body>
+</html>
