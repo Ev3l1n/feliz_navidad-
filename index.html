@@ -8,9 +8,8 @@
     :root {
       --bg-dark: #330613;
       --bg-blue: #073b5c;
-      --page: #fffdfd;
       --text: #2a161c;
-      --muted: #64535a;
+      --muted: #5a4b52;
       --wine: #6d102b;
       --wine-dark: #4a0a1d;
       --wine-light: #962244;
@@ -116,13 +115,13 @@
       perspective: 1800px;
     }
 
-    /* Cada hoja del libro */
+    /* Cada hoja del libro (fondo en degradado suave azul cielo / rosado vino) */
     .page {
       position: absolute;
       inset: 0;
-      background-color: var(--page);
+      background: linear-gradient(155deg, #e8f4fc 0%, #f5eef2 55%, #e1f0fa 100%);
       border-radius: 22px;
-      border: 2px solid rgba(125, 211, 252, 0.55);
+      border: 2px solid rgba(125, 211, 252, 0.7);
       box-shadow: var(--shadow);
       padding: clamp(1.25rem, 4vw, 2.5rem);
       display: flex;
@@ -135,7 +134,7 @@
       transform-origin: left center;
       transform: rotateY(-18deg) scale(0.95);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-      overflow-y: auto; /* Respaldo solo si el celular es muy pequeño */
+      overflow-y: auto;
       scrollbar-width: none;
     }
 
@@ -403,7 +402,8 @@
     figure img {
       width: 100%;
       height: clamp(160px, 28vh, 250px);
-      object-fit: cover;
+      object-fit: contain; /* Muestra la foto completa sin recortarla */
+      background-color: #d8ecf8;
       display: block;
     }
 
@@ -521,7 +521,69 @@
       justify-content: center;
     }
 
-    /* Buzón Santa */
+    /* Buzón Santa + Santa bailando */
+    .santa-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .santa-note {
+      font-size: 1.4rem;
+      color: var(--wine-light);
+      animation: noteFloat 1.2s ease-in-out infinite alternate;
+    }
+
+    .santa-note:last-child {
+      color: var(--sky-deep);
+      animation-delay: 0.6s;
+    }
+
+    .dancing-santa {
+      font-size: clamp(3.5rem, 8vw, 4.8rem);
+      line-height: 1;
+      display: inline-block;
+      transform-origin: bottom center;
+      animation: santaDance 0.95s ease-in-out infinite;
+      filter: drop-shadow(0 8px 14px rgba(109, 16, 43, 0.25));
+      user-select: none;
+    }
+
+    .dancing-santa.excited {
+      animation: santaDance 0.35s ease-in-out infinite;
+    }
+
+    @keyframes santaDance {
+      0% {
+        transform: translateY(0) rotate(-14deg) scale(1);
+      }
+      25% {
+        transform: translateY(-12px) rotate(0deg) scale(1.08);
+      }
+      50% {
+        transform: translateY(0) rotate(14deg) scale(1);
+      }
+      75% {
+        transform: translateY(-12px) rotate(0deg) scale(1.08);
+      }
+      100% {
+        transform: translateY(0) rotate(-14deg) scale(1);
+      }
+    }
+
+    @keyframes noteFloat {
+      from {
+        transform: translateY(4px) rotate(-10deg);
+        opacity: 0.65;
+      }
+      to {
+        transform: translateY(-8px) rotate(10deg);
+        opacity: 1;
+      }
+    }
+
     .santa-form {
       display: flex;
       flex-wrap: wrap;
@@ -776,9 +838,14 @@
         <span class="page-number">7 / 8</span>
       </section>
 
-      <!-- Hoja 8: Buzón secreto para Santa -->
+      <!-- Hoja 8: Buzón secreto para Santa con Santa bailando -->
       <section class="page">
-        <h2>Buzón secreto para Santa 🎅</h2>
+        <div class="santa-stage" aria-hidden="true">
+          <span class="santa-note">♪</span>
+          <span id="dancingSanta" class="dancing-santa">🎅</span>
+          <span class="santa-note">♫</span>
+        </div>
+        <h2>Buzón secreto para Santa</h2>
         <p>Escribe un antojo o regalo que quieras esta Navidad y mándalo directo por WhatsApp.</p>
         <form id="santaForm" class="santa-form">
           <input id="santaInput" class="santa-input" type="text" placeholder="Ej. unos tacos, un suéter, un abrazo..." required />
@@ -978,21 +1045,24 @@
     const santaForm = document.getElementById("santaForm");
     const santaInput = document.getElementById("santaInput");
     const santaResult = document.getElementById("santaResult");
+    const dancingSanta = document.getElementById("dancingSanta");
 
     santaForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const wish = santaInput.value.trim();
       if (!wish) return;
 
-      const tuNumero = "521234567890"; // <-- Cambia por tu número real (sin + ni espacios)
+      const tuNumero = "7295984925"; // <-- Cambia por tu número real (sin + ni espacios)
       const mensaje = encodeURIComponent(`🎅 Carta para Santa:\nMi deseo de Navidad es: ${wish}`);
       const urlWhatsApp = `https://wa.me/${tuNumero}?text=${mensaje}`;
 
+      dancingSanta.classList.add("excited");
       santaResult.textContent = "¡Listo! Abriendo WhatsApp para mandar tu carta al Polo Norte... 🎄";
-      launchConfetti(santaForm);
+      launchConfetti(dancingSanta);
       santaInput.value = "";
 
       setTimeout(() => {
+        dancingSanta.classList.remove("excited");
         window.open(urlWhatsApp, "_blank");
       }, 900);
     });
