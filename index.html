@@ -6,16 +6,18 @@
   <title>Feliz Navidad, mi amor ♥</title>
   <style>
     :root {
-      --bg: #fff9f9;
+      --bg: #f4f9fd;
       --surface: #ffffff;
-      --text: #2b1d20;
-      --muted: #6e5358;
-      --crimson: #c81e3a;
-      --crimson-dark: #9f122b;
-      --pine: #1f5c3e;
-      --gold: #d49b27;
-      --border: #f3d7dc;
-      --shadow: 0 12px 32px rgba(200, 30, 58, 0.09);
+      --text: #2a161c;
+      --muted: #5a4b52;
+      --wine: #6d102b;
+      --wine-dark: #4a0a1d;
+      --wine-light: #962244;
+      --sky: #7dd3fc;
+      --sky-deep: #0284c7;
+      --sky-soft: #e0f2fe;
+      --border: #cfe8f7;
+      --shadow: 0 12px 32px rgba(109, 16, 43, 0.12);
     }
 
     * {
@@ -33,16 +35,53 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Copos de nieve */
+    #snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -15px;
+      color: #ffffff;
+      text-shadow: 0 0 6px rgba(125, 211, 252, 0.9);
+      user-select: none;
+      animation-name: fall, sway;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh);
+      }
+    }
+
+    @keyframes sway {
+      0%, 100% {
+        margin-left: 0;
+      }
+      50% {
+        margin-left: 28px;
+      }
     }
 
     .hero {
+      position: relative;
       background:
-        radial-gradient(circle at top right, rgba(212, 155, 39, 0.22), transparent 45%),
-        linear-gradient(135deg, #7f1325 0%, #a81c33 55%, #1d4d35 100%);
+        radial-gradient(circle at top right, rgba(125, 211, 252, 0.35), transparent 48%),
+        linear-gradient(135deg, #4a0a1d 0%, #6d102b 58%, #0369a1 100%);
       color: #ffffff;
-      padding: 4.5rem 1.5rem 4rem;
+      padding: 4.5rem 1.5rem 4.25rem;
       text-align: center;
-      border-bottom: 4px solid var(--gold);
+      border-bottom: 4px solid var(--sky);
     }
 
     .hero-content {
@@ -56,8 +95,9 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: #fde68a;
-      background: rgba(255, 255, 255, 0.12);
+      color: #e0f2fe;
+      background: rgba(125, 211, 252, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.45);
       padding: 0.35rem 0.9rem;
       border-radius: 999px;
       margin-bottom: 1rem;
@@ -71,7 +111,7 @@
 
     .subtitle {
       font-size: 1.05rem;
-      color: #ffe4e8;
+      color: #e0f2fe;
       margin-bottom: 2rem;
     }
 
@@ -95,24 +135,24 @@
     }
 
     .btn-primary {
-      background-color: var(--gold);
-      color: #261805;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      background-color: var(--sky);
+      color: #260711;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
     .btn-primary:hover {
-      background-color: #eab308;
+      background-color: #bae6fd;
       transform: translateY(-2px);
     }
 
-    .btn-secondary {
-      background-color: rgba(255, 255, 255, 0.16);
+    .btn-music {
+      background-color: rgba(255, 255, 255, 0.15);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(125, 211, 252, 0.65);
     }
 
-    .btn-secondary:hover {
-      background-color: rgba(255, 255, 255, 0.26);
+    .btn-music:hover {
+      background-color: rgba(125, 211, 252, 0.28);
       transform: translateY(-2px);
     }
 
@@ -122,6 +162,8 @@
       padding: 0 1.25rem;
       display: grid;
       gap: 1.5rem;
+      position: relative;
+      z-index: 2;
     }
 
     .card {
@@ -135,15 +177,15 @@
     h2 {
       font-size: 1.45rem;
       margin-bottom: 1rem;
-      color: var(--crimson-dark);
+      color: var(--wine);
     }
 
     .surprise-box {
       margin-top: 1.25rem;
       padding: 1.25rem;
       border-radius: 16px;
-      background: linear-gradient(135deg, #fff5f6 0%, #f4fbf7 100%);
-      border: 1px dashed var(--crimson);
+      background: linear-gradient(135deg, #f0f9ff 0%, #fdf2f5 100%);
+      border: 1px dashed var(--wine-light);
       display: none;
     }
 
@@ -168,7 +210,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--pine);
+      color: var(--sky-deep);
       margin-bottom: 0.35rem;
     }
 
@@ -185,7 +227,7 @@
     .signature {
       margin-top: 1.5rem;
       font-weight: 700;
-      color: var(--crimson);
+      color: var(--wine);
     }
 
     .gallery {
@@ -196,7 +238,7 @@
     }
 
     figure {
-      background-color: #fff7f8;
+      background-color: var(--sky-soft);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
@@ -212,7 +254,7 @@
     figcaption {
       padding: 0.75rem 0.9rem;
       font-size: 0.9rem;
-      color: var(--muted);
+      color: var(--wine-dark);
       font-weight: 500;
     }
 
@@ -223,8 +265,8 @@
     }
 
     .reasons li {
-      background-color: #fff5f7;
-      border-left: 4px solid var(--crimson);
+      background-color: #f0f9ff;
+      border-left: 4px solid var(--wine);
       padding: 0.85rem 1rem;
       border-radius: 0 12px 12px 0;
     }
@@ -238,6 +280,8 @@
   </style>
 </head>
 <body>
+  <div id="snow-container" aria-hidden="true"></div>
+
   <header class="hero">
     <div class="hero-content">
       <p class="eyebrow">Navidad contigo ♥</p>
@@ -249,7 +293,9 @@
         <button id="dynamicBtn" class="btn btn-primary" type="button">
           Abrir regalo navideño 🎁
         </button>
-        <a href="#carta" class="btn btn-secondary">Leer mi carta</a>
+        <button id="musicBtn" class="btn btn-music" type="button">
+          🎵 Poner canción navideña
+        </button>
       </div>
     </div>
   </header>
@@ -258,7 +304,7 @@
     <section class="card">
       <h2>Sorpresa interactiva</h2>
       <p>
-        Haz clic en el botón dorado de arriba para descubrir mensajes especiales y un vale navideño.
+        Haz clic en el botón azul cielo de arriba para descubrir mensajes especiales y un vale navideño.
       </p>
       <div id="surpriseBox" class="surprise-box" aria-live="polite">
         <p id="surpriseTag" class="surprise-label">Regalo 1 de 4</p>
@@ -310,6 +356,7 @@
   </footer>
 
   <script>
+    // Sorpresas interactivas
     const surprises = [
       "Vale por un abrazo largo y chocolate caliente o tu bebida favorita.",
       "Vale por una noche de películas elegidas por ti sin quejas.",
@@ -332,6 +379,83 @@
       btn.textContent = index === 0
         ? "Ver otra sorpresa 🎄"
         : `Siguiente regalo (${index + 1}/${surprises.length}) ✨`;
+    });
+
+    // Copos de nieve
+    const snowContainer = document.getElementById("snow-container");
+    const flakes = ["❄", "❅", "❆", "•"];
+    for (let i = 0; i < 45; i++) {
+      const flake = document.createElement("span");
+      flake.className = "snowflake";
+      flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (Math.random() * 14 + 10) + "px";
+      flake.style.opacity = (Math.random() * 0.65 + 0.35).toFixed(2);
+      const fallDuration = Math.random() * 6 + 6;
+      const swayDuration = Math.random() * 3 + 2.5;
+      flake.style.animationDuration = `${fallDuration}s, ${swayDuration}s`;
+      flake.style.animationDelay = `${Math.random() * -10}s, 0s`;
+      snowContainer.appendChild(flake);
+    }
+
+    // Canción navideña ("Noche de Paz" con Web Audio API, sin archivos externos)
+    const musicBtn = document.getElementById("musicBtn");
+    let audioCtx = null;
+    let isPlaying = false;
+    let loopTimer = null;
+
+    const melody = [
+      // [frecuencia en Hz, duración en segundos]
+      [392.00, 0.6], [440.00, 0.25], [392.00, 0.45], [329.63, 1.1],
+      [392.00, 0.6], [440.00, 0.25], [392.00, 0.45], [329.63, 1.1],
+      [587.33, 0.85], [587.33, 0.4], [493.88, 1.1],
+      [523.25, 0.85], [523.25, 0.4], [392.00, 1.1],
+      [440.00, 0.8], [440.00, 0.4], [523.25, 0.6], [493.88, 0.25], [440.00, 0.45],
+      [392.00, 0.6], [440.00, 0.25], [392.00, 0.45], [329.63, 1.1]
+    ];
+
+    function playMelody() {
+      if (!isPlaying) return;
+      let startTime = audioCtx.currentTime + 0.05;
+      let totalDuration = 0;
+
+      melody.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.14, startTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + dur - 0.03);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + dur);
+
+        startTime += dur;
+        totalDuration += dur;
+      });
+
+      loopTimer = setTimeout(playMelody, totalDuration * 1000);
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (!isPlaying) {
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        isPlaying = true;
+        musicBtn.textContent = "⏸ Pausar canción";
+        playMelody();
+      } else {
+        isPlaying = false;
+        clearTimeout(loopTimer);
+        audioCtx.suspend();
+        musicBtn.textContent = "🎵 Poner canción navideña";
+      }
     });
   </script>
 </body>
