@@ -846,7 +846,7 @@
           <span class="santa-note">♫</span>
         </div>
         <h2>Buzón secreto para Santa</h2>
-        <p>Escribe un antojo o regalo que quieras esta Navidad y mándalo directo por WhatsApp.</p>
+        <p>Escribe un antojo o regalo que quieras esta Navidad.</p>
         <form id="santaForm" class="santa-form">
           <input id="santaInput" class="santa-input" type="text" placeholder="Ej. unos tacos, un suéter, un abrazo..." required />
           <button class="btn btn-primary" type="submit">Enviar a Santa</button>
@@ -977,15 +977,16 @@
     const msg = document.getElementById("surpriseMessage");
 
     btn.addEventListener("click", () => {
+      const actual = sIndex + 1;
       msg.textContent = surprises[sIndex];
-      tag.textContent = `Sorpresa ${sIndex + 1} de ${surprises.length}`;
+      tag.textContent = `Sorpresa ${actual} de ${surprises.length}`;
       box.classList.add("visible");
       launchConfetti(btn);
 
       sIndex = (sIndex + 1) % surprises.length;
-      btn.textContent = sIndex === 0
-        ? "Ver otra sorpresa 🎄"
-        : `Siguiente regalo (${sIndex + 1}/${surprises.length}) ✨`;
+      btn.textContent = actual === surprises.length
+        ? `Ver sorpresas de nuevo (${actual}/${surprises.length}) 🎄`
+        : `Siguiente regalo (${actual}/${surprises.length}) ✨`;
     });
 
     // Juego del botón que se escapa
