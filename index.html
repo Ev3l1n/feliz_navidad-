@@ -43,7 +43,7 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 9999;
+      z-index: 9998;
       overflow: hidden;
     }
 
@@ -70,6 +70,26 @@
       }
       50% {
         margin-left: 28px;
+      }
+    }
+
+    /* Confeti / Explosión de emojis */
+    .confetti-piece {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 1.5rem;
+      animation: burst 1.2s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.8) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot));
       }
     }
 
@@ -143,6 +163,10 @@
     .btn-primary:hover {
       background-color: #bae6fd;
       transform: translateY(-2px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
     }
 
     .container {
@@ -288,6 +312,48 @@
       text-align: center;
     }
 
+    /* Juego del botón que se escapa */
+    .fun-card {
+      text-align: center;
+    }
+
+    .fun-arena {
+      position: relative;
+      min-height: 120px;
+      margin-top: 1.25rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-yes {
+      background-color: var(--wine);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(109, 16, 43, 0.25);
+      z-index: 2;
+    }
+
+    .btn-yes:hover {
+      background-color: var(--wine-light);
+      transform: scale(1.06);
+    }
+
+    .btn-no {
+      background-color: var(--sky-soft);
+      color: var(--wine-dark);
+      border: 1px solid var(--sky-deep);
+      transition: transform 0.15s ease;
+    }
+
+    .fun-result {
+      margin-top: 1rem;
+      font-weight: 700;
+      color: var(--sky-deep);
+      min-height: 1.5rem;
+    }
+
     .reasons {
       list-style: none;
       display: grid;
@@ -336,7 +402,7 @@
       <p class="eyebrow">Navidad contigo ♥</p>
       <h1>Feliz Navidad, mi amor</h1>
       <p class="subtitle">
-        Entre luces, abrazos y buenos deseos, mi regalo favorito de esta temporada es compartir mi vida contigo.
+        Entre luces, abrazos y buenos deseos, mi regalo favorito de esta temporada eres tú (aunque todavía me debes un chocolate caliente).
       </p>
       <div class="btn-group">
         <button id="dynamicBtn" class="btn btn-primary" type="button">
@@ -350,10 +416,10 @@
     <section class="card">
       <h2>Sorpresa interactiva</h2>
       <p>
-        Haz clic en el botón azul cielo de arriba para descubrir mensajes especiales y un vale navideño.
+        Haz clic en el botón azul cielo de arriba para descubrir mensajes especiales y vales oficiales (sin letras chiquitas... bueno, casi).
       </p>
       <div id="surpriseBox" class="surprise-box" aria-live="polite">
-        <p id="surpriseTag" class="surprise-label">Regalo 1 de 4</p>
+        <p id="surpriseTag" class="surprise-label">Regalo 1 de 5</p>
         <p id="surpriseMessage" class="surprise-text"></p>
       </div>
     </section>
@@ -361,10 +427,10 @@
     <section id="carta" class="card letter">
       <h2>Para ti en esta Navidad</h2>
       <p>
-        Gracias por cada risa, por tu compañía, eres lo mas bonito del mundo.
+        Gracias por aguantar mis chistes malos todo el año, por cada risa y por hacer que estar a tu lado se sienta como llegar a casa en una noche fría (aunque te robes las cobijas).
       </p>
       <p>
-        Que esta Navidad nos traiga paz, salud, más aventuras juntos y muchísimos momentos para recordar.
+        Que esta Navidad nos traiga paz, salud, más aventuras juntos y muchísimos momentos épicos para recordar.
       </p>
       <p class="signature">Con todo mi amor ♥</p>
     </section>
@@ -390,28 +456,67 @@
       </div>
     </section>
 
+    <section class="card fun-card">
+      <h2>Pregunta muy seria de Navidad</h2>
+      <p>¿Aceptas pasar muchas más Navidades conmigo (y darme un abrazo hoy)? 😌</p>
+      <div class="fun-arena" id="funArena">
+        <button id="yesBtn" class="btn btn-yes" type="button">¡Sí, obvio! ♥</button>
+        <button id="noBtn" class="btn btn-no" type="button">No 🙄</button>
+      </div>
+      <p id="funResult" class="fun-result" aria-live="polite"></p>
+    </section>
+
     <section class="card">
-      <h2>Lo que más me gusta de pasar la Navidad contigo aun de lejitos</h2>
+      <h2>Lo que más me gusta de pasar la Navidad contigo</h2>
       <ul class="reasons">
-        <li><strong>Tu:</strong> Mi persona favorita.</li>
-        <li><strong>Los planes sencillos:</strong> En cualquier lugar pero juntos.</li>
+        <li><strong>Tu sonrisa:</strong> Ilumina más que cualquier serie de luces navideñas.</li>
+        <li><strong>Los planes sencillos:</strong> Una película, chocolate caliente o platicar hasta tarde.</li>
         <li><strong>El futuro:</strong> Saber que quiero seguir celebrando muchos años más a tu lado.</li>
       </ul>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Hecho con ♥ para ti en esta Navidad, Te amo muchisimo mi vida</p>
+    <p>Hecho con ♥ para ti en esta Navidad</p>
   </footer>
 
   <script>
+    // Función de explosión de confeti/emojis
+    function launchConfetti(originEl) {
+      const rect = originEl.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const emojis = ["🎄", "✨", "🎁", "♥", "❄", "🎉", "💙"];
+
+      for (let i = 0; i < 18; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        piece.style.left = `${centerX}px`;
+        piece.style.top = `${centerY}px`;
+
+        const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.4;
+        const distance = 90 + Math.random() * 140;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 40;
+        const rot = (Math.random() - 0.5) * 360;
+
+        piece.style.setProperty("--tx", `${tx}px`);
+        piece.style.setProperty("--ty", `${ty}px`);
+        piece.style.setProperty("--rot", `${rot}deg`);
+
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1250);
+      }
+    }
+
     // Sorpresas interactivas
     const surprises = [
-      "Vale por una cobijita de tigre jeje.",
-      "Vale muchos abrazos y besos.",
-      "Vale por mas momentos juntos hasta tus 22 km amor.",
-      "Gracias por ser mi persona favorita en esta Navidad y en todo el año."
-      
+      "Vale por un abrazo largo y chocolate caliente (o tu bebida favorita).",
+      "Vale por una noche de películas elegidas por ti sin quejas ni dormirse.",
+      "Vale por ganar una discusión automáticamente (válido 1 vez, no acumulable 😂).",
+      "Gracias por ser mi persona favorita en esta Navidad y en todo el año.",
+      "Vale por un plan especial juntos para estrenar el año nuevo."
     ];
 
     let index = 0;
@@ -424,11 +529,39 @@
       msg.textContent = surprises[index];
       tag.textContent = `Sorpresa ${index + 1} de ${surprises.length}`;
       box.classList.add("visible");
+      launchConfetti(btn);
 
       index = (index + 1) % surprises.length;
       btn.textContent = index === 0
         ? "Ver otra sorpresa 🎄"
         : `Siguiente regalo (${index + 1}/${surprises.length}) ✨`;
+    });
+
+    // Juego del botón que se escapa
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const funResult = document.getElementById("funResult");
+    const funArena = document.getElementById("funArena");
+
+    function moveNoButton() {
+      const maxX = Math.max(funArena.clientWidth - noBtn.offsetWidth, 80);
+      const maxY = 70;
+      const randomX = (Math.random() - 0.5) * maxX;
+      const randomY = (Math.random() - 0.5) * maxY;
+      noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener("click", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+      funResult.textContent = "¡Sabía que dirías que sí! Trato hecho, ya no hay devoluciones 😂♥";
+      launchConfetti(yesBtn);
+      noBtn.style.display = "none";
     });
 
     // Copos de nieve
