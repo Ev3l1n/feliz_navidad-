@@ -6,10 +6,11 @@
   <title>Feliz Navidad, mi amor ♥</title>
   <style>
     :root {
-      --bg: #f4f9fd;
-      --surface: #ffffff;
+      --bg-dark: #330613;
+      --bg-blue: #073b5c;
+      --page: #fffdfd;
       --text: #2a161c;
-      --muted: #5a4b52;
+      --muted: #64535a;
       --wine: #6d102b;
       --wine-dark: #4a0a1d;
       --wine-light: #962244;
@@ -17,7 +18,7 @@
       --sky-deep: #0284c7;
       --sky-soft: #e0f2fe;
       --border: #cfe8f7;
-      --shadow: 0 12px 32px rgba(109, 16, 43, 0.12);
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.38);
     }
 
     * {
@@ -26,16 +27,16 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
+    html,
     body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden; /* Sin scroll */
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      background:
+        radial-gradient(circle at top right, rgba(125, 211, 252, 0.28), transparent 45%),
+        linear-gradient(135deg, var(--bg-dark) 0%, var(--wine) 52%, var(--bg-blue) 100%);
       color: var(--text);
-      line-height: 1.65;
-      overflow-x: hidden;
     }
 
     /* Copos de nieve */
@@ -93,63 +94,159 @@
       }
     }
 
-    .hero {
+    /* Contenedor principal del libro */
+    .book-wrapper {
       position: relative;
-      background:
-        radial-gradient(circle at top right, rgba(125, 211, 252, 0.35), transparent 48%),
-        linear-gradient(135deg, #4a0a1d 0%, #6d102b 58%, #0369a1 100%);
-      color: #ffffff;
-      padding: clamp(3rem, 7vw, 4.75rem) 1.5rem clamp(3.25rem, 6vw, 4.25rem);
-      text-align: center;
-      border-bottom: 4px solid var(--sky);
+      z-index: 2;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.75rem, 2.5vw, 1.5rem);
+      gap: 0.9rem;
     }
 
-    .hero-content {
-      max-width: 760px;
-      margin: 0 auto;
+    .book {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      height: min(610px, calc(100dvh - 110px));
+      perspective: 1800px;
+    }
+
+    /* Cada hoja del libro */
+    .page {
+      position: absolute;
+      inset: 0;
+      background-color: var(--page);
+      border-radius: 22px;
+      border: 2px solid rgba(125, 211, 252, 0.55);
+      box-shadow: var(--shadow);
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: left center;
+      transform: rotateY(-18deg) scale(0.95);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      overflow-y: auto; /* Respaldo solo si el celular es muy pequeño */
+      scrollbar-width: none;
+    }
+
+    .page::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Efecto lomo de libro en el borde izquierdo */
+    .page::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 14px;
+      background: linear-gradient(90deg, rgba(74, 10, 29, 0.16), transparent);
+      border-radius: 22px 0 0 22px;
+      pointer-events: none;
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: rotateY(0deg) scale(1);
+      z-index: 3;
+    }
+
+    .page.prev {
+      opacity: 0;
+      transform: rotateY(-38deg) translateX(-40px) scale(0.94);
+      z-index: 1;
+    }
+
+    .page.next {
+      opacity: 0;
+      transform: rotateY(28deg) translateX(40px) scale(0.94);
+      z-index: 1;
+    }
+
+    /* Portada especial */
+    .page-cover {
+      background:
+        radial-gradient(circle at top right, rgba(125, 211, 252, 0.32), transparent 50%),
+        linear-gradient(145deg, #4a0a1d 0%, #6d102b 58%, #0369a1 100%);
+      color: #ffffff;
+      border: 3px solid var(--sky);
+    }
+
+    .page-cover::before {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent);
+    }
+
+    .page-number {
+      position: absolute;
+      bottom: 0.9rem;
+      right: 1.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .page-cover .page-number {
+      color: rgba(224, 242, 254, 0.75);
     }
 
     .eyebrow {
       display: inline-block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: #e0f2fe;
       background: rgba(125, 211, 252, 0.18);
       border: 1px solid rgba(125, 211, 252, 0.45);
-      padding: 0.35rem 0.9rem;
+      padding: 0.35rem 0.95rem;
       border-radius: 999px;
       margin-bottom: 1rem;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-size: clamp(2rem, 5vw, 3.2rem);
       line-height: 1.15;
       margin-bottom: 1rem;
     }
 
-    .subtitle {
-      font-size: clamp(0.98rem, 2vw, 1.12rem);
-      color: #e0f2fe;
-      margin-bottom: 2rem;
+    h2 {
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      margin-bottom: 0.85rem;
+      color: var(--wine);
     }
 
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.85rem;
+    p {
+      max-width: 600px;
+      font-size: clamp(0.95rem, 2vw, 1.06rem);
+      line-height: 1.6;
+    }
+
+    .subtitle {
+      color: #e0f2fe;
+      margin-bottom: 1.75rem;
     }
 
     .btn {
       display: inline-block;
       border: none;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       text-decoration: none;
-      padding: 0.85rem 1.6rem;
+      padding: 0.8rem 1.55rem;
       border-radius: 999px;
       transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -165,10 +262,6 @@
       transform: translateY(-2px);
     }
 
-    .btn-primary:active {
-      transform: scale(0.96);
-    }
-
     .btn-wine {
       background-color: var(--wine);
       color: #ffffff;
@@ -180,37 +273,22 @@
       transform: translateY(-2px);
     }
 
-    .container {
-      width: 100%;
-      max-width: 880px;
-      margin: -1.5rem auto 3rem;
-      padding: 0 clamp(1rem, 3vw, 1.5rem);
-      display: grid;
-      gap: 1.5rem;
-      position: relative;
-      z-index: 2;
+    .btn-no {
+      background-color: var(--sky-soft);
+      color: var(--wine-dark);
+      border: 1px solid var(--sky-deep);
+      transition: transform 0.15s ease;
     }
 
-    .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: clamp(1.35rem, 3.5vw, 2.15rem);
-      box-shadow: var(--shadow);
-    }
-
-    h2 {
-      font-size: clamp(1.25rem, 2.5vw, 1.5rem);
-      margin-bottom: 1rem;
-      color: var(--wine);
-    }
-
+    /* Sorpresa */
     .surprise-box {
+      width: 100%;
+      max-width: 520px;
       margin-top: 1.25rem;
       padding: 1.25rem;
       border-radius: 16px;
       background: linear-gradient(135deg, #f0f9ff 0%, #fdf2f5 100%);
-      border: 1px dashed var(--wine-light);
+      border: 1.5px dashed var(--wine-light);
       display: none;
     }
 
@@ -222,7 +300,7 @@
     @keyframes popIn {
       from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(8px);
       }
       to {
         opacity: 1;
@@ -231,7 +309,7 @@
     }
 
     .surprise-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -245,22 +323,37 @@
       color: var(--text);
     }
 
-    .letter p + p {
+    /* Carta */
+    .letter-box {
+      background: linear-gradient(135deg, #f0f9ff 0%, #fdf2f5 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--wine);
+      border-radius: 16px;
+      padding: clamp(1.25rem, 3vw, 2rem);
+      text-align: left;
+      max-width: 580px;
+      width: 100%;
+    }
+
+    .letter-box p + p {
       margin-top: 1rem;
     }
 
     .signature {
-      margin-top: 1.5rem;
+      margin-top: 1.35rem;
       font-weight: 700;
       color: var(--wine);
+      text-align: right;
     }
 
-    /* Línea de tiempo (2 años) */
+    /* Línea de tiempo */
     .timeline {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
-      margin-top: 1.5rem;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 680px;
+      margin-top: 1rem;
       position: relative;
       align-items: start;
     }
@@ -288,10 +381,10 @@
       background-color: var(--wine);
       color: #ffffff;
       font-weight: 700;
-      font-size: 0.95rem;
-      padding: 0.35rem 1.1rem;
+      font-size: 0.9rem;
+      padding: 0.3rem 1.05rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
       border: 3px solid #ffffff;
       box-shadow: 0 4px 12px rgba(109, 16, 43, 0.25);
     }
@@ -305,31 +398,27 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
-      text-align: left;
     }
 
     figure img {
       width: 100%;
-      height: clamp(200px, 28vw, 280px);
+      height: clamp(160px, 28vh, 250px);
       object-fit: cover;
       display: block;
     }
 
     figcaption {
-      padding: 0.85rem 1rem;
-      font-size: 0.92rem;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
       color: var(--wine-dark);
       font-weight: 500;
-      text-align: center;
     }
 
-    /* Juego del botón que se escapa */
-    .fun-card {
-      text-align: center;
-    }
-
+    /* Botón que se escapa */
     .fun-arena {
       position: relative;
+      width: 100%;
+      max-width: 480px;
       min-height: 120px;
       margin-top: 1.25rem;
       display: flex;
@@ -339,13 +428,6 @@
       flex-wrap: wrap;
     }
 
-    .btn-no {
-      background-color: var(--sky-soft);
-      color: var(--wine-dark);
-      border: 1px solid var(--sky-deep);
-      transition: transform 0.15s ease;
-    }
-
     .fun-result {
       margin-top: 1rem;
       font-weight: 700;
@@ -353,17 +435,19 @@
       min-height: 1.5rem;
     }
 
-    /* Tarjetas que se voltean (Flip 3D) */
+    /* Tarjetas que se voltean */
     .flip-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 1rem;
-      margin-top: 1rem;
+      width: 100%;
+      max-width: 680px;
+      margin-top: 1.25rem;
     }
 
     .flip-card {
       background-color: transparent;
-      height: 155px;
+      height: 175px;
       perspective: 1000px;
       cursor: pointer;
     }
@@ -406,7 +490,7 @@
 
     .flip-front small {
       font-weight: 400;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--sky-soft);
       margin-top: 0.35rem;
     }
@@ -415,38 +499,43 @@
       background: linear-gradient(135deg, #f0f9ff 0%, #fdf2f5 100%);
       color: var(--wine-dark);
       transform: rotateY(180deg);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
     }
 
-    /* Ruleta de planes */
+    /* Ruleta */
     .plan-box {
+      width: 100%;
+      max-width: 500px;
       margin-top: 1.25rem;
-      padding: 1.25rem;
+      padding: 1.35rem;
       border-radius: 16px;
       background-color: var(--sky-soft);
       border: 2px dashed var(--sky-deep);
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--wine-dark);
-      min-height: 64px;
+      min-height: 76px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* Buzón secreto para Santa */
+    /* Buzón Santa */
     .santa-form {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 0.75rem;
-      margin-top: 1rem;
+      width: 100%;
+      max-width: 540px;
+      margin-top: 1.25rem;
     }
 
     .santa-input {
       flex: 1;
       min-width: 220px;
-      padding: 0.85rem 1.1rem;
+      padding: 0.85rem 1.15rem;
       border-radius: 999px;
       border: 2px solid var(--border);
       font-size: 1rem;
@@ -458,17 +547,65 @@
       border-color: var(--sky-deep);
     }
 
-    .footer {
-      text-align: center;
-      padding: 2rem 1rem 3rem;
-      color: var(--muted);
-      font-size: 0.92rem;
+    /* Barra de navegación inferior */
+    .book-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      width: 100%;
+      max-width: 820px;
+      z-index: 5;
     }
 
-    @media (max-width: 680px) {
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(125, 211, 252, 0.6);
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(125, 211, 252, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .dots {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .dot.active {
+      background: var(--sky);
+      transform: scale(1.35);
+    }
+
+    @media (max-width: 640px) {
       .timeline {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
+        gap: 0.9rem;
       }
 
       .timeline::before {
@@ -476,7 +613,21 @@
       }
 
       figure img {
-        height: 240px;
+        height: 145px;
+      }
+
+      .flip-grid {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+      }
+
+      .flip-card {
+        height: 105px;
+      }
+
+      .nav-btn {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.85rem;
       }
     }
   </style>
@@ -487,141 +638,233 @@
   <!-- Audio MP3 con autoplay en la raíz del repositorio -->
   <audio id="bgMusic" src="navidad.mp3" autoplay loop preload="auto"></audio>
 
-  <header class="hero">
-    <div class="hero-content">
-      <p class="eyebrow">Navidad contigo ♥</p>
-      <h1>Feliz Navidad, mi amor</h1>
-      <p class="subtitle">
-        Entre luces, abrazos y buenos deseos, mi regalo favorito de esta temporada eres tú (aunque todavía me debes un chocolate caliente).
-      </p>
-      <div class="btn-group">
-        <button id="dynamicBtn" class="btn btn-primary" type="button">
-          Abrir regalo navideño 🎁
+  <main class="book-wrapper">
+    <div class="book" id="book">
+      <!-- Hoja 1: Portada -->
+      <section class="page page-cover active">
+        <p class="eyebrow">Navidad contigo ♥</p>
+        <h1>Feliz Navidad, mi amor</h1>
+        <p class="subtitle">
+          Entre luces, abrazos y buenos deseos, mi regalo favorito de esta temporada eres tú (aunque todavía me debes un chocolate caliente).
+        </p>
+        <button class="btn btn-primary" type="button" onclick="goToPage(1)">
+          Abrir nuestro libro ✨
         </button>
-      </div>
+        <span class="page-number">1 / 8</span>
+      </section>
+
+      <!-- Hoja 2: Regalo sorpresa -->
+      <section class="page">
+        <h2>Sorpresa interactiva 🎁</h2>
+        <p>
+          Presiona el botón para descubrir mensajes especiales y vales oficiales (sin letras chiquitas... bueno, casi).
+        </p>
+        <div style="margin-top: 1.25rem;">
+          <button id="dynamicBtn" class="btn btn-primary" type="button">
+            Abrir regalo navideño 🎁
+          </button>
+        </div>
+        <div id="surpriseBox" class="surprise-box" aria-live="polite">
+          <p id="surpriseTag" class="surprise-label">Regalo 1 de 5</p>
+          <p id="surpriseMessage" class="surprise-text"></p>
+        </div>
+        <span class="page-number">2 / 8</span>
+      </section>
+
+      <!-- Hoja 3: Carta -->
+      <section class="page">
+        <h2>Para ti en esta Navidad ♥</h2>
+        <div class="letter-box">
+          <p>
+            Gracias por aguantar mis chistes malos todo el año, por cada risa y por hacer que estar a tu lado se sienta como llegar a casa en una noche fría (aunque te robes las cobijas).
+          </p>
+          <p>
+            Que esta Navidad nos traiga paz, salud, más aventuras juntos y muchísimos momentos épicos para recordar.
+          </p>
+          <p class="signature">Con todo mi amor ♥</p>
+        </div>
+        <span class="page-number">3 / 8</span>
+      </section>
+
+      <!-- Hoja 4: Línea de tiempo -->
+      <section class="page">
+        <h2>Nuestra línea de tiempo</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-year">2025</span>
+            <figure>
+              <img src="2025.jpg" alt="Navidad del año pasado juntos" />
+              <figcaption>El año pasado: el comienzo de tantos recuerdos</figcaption>
+            </figure>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-year">2026</span>
+            <figure>
+              <img src="2026.jpg" alt="Navidad de este año juntos" />
+              <figcaption>Este año: seguimos sumando momentos juntos ♥</figcaption>
+            </figure>
+          </div>
+        </div>
+        <span class="page-number">4 / 8</span>
+      </section>
+
+      <!-- Hoja 5: Botón que se escapa -->
+      <section class="page">
+        <h2>Pregunta muy seria de Navidad</h2>
+        <p>¿Aceptas pasar muchas más Navidades conmigo (y darme un abrazo hoy)? 😌</p>
+        <div class="fun-arena" id="funArena">
+          <button id="yesBtn" class="btn btn-wine" type="button">¡Sí, obvio! ♥</button>
+          <button id="noBtn" class="btn btn-no" type="button">No 🙄</button>
+        </div>
+        <p id="funResult" class="fun-result" aria-live="polite"></p>
+        <span class="page-number">5 / 8</span>
+      </section>
+
+      <!-- Hoja 6: Tarjetas flip 3D -->
+      <section class="page">
+        <h2>Lo que más me gusta de ti</h2>
+        <p>Toca o pasa el mouse sobre cada tarjeta para voltearla.</p>
+        <div class="flip-grid">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span>Razón #1 ✨</span>
+                <small>Voltear</small>
+              </div>
+              <div class="flip-back">
+                Tu sonrisa: ilumina más que cualquier serie de luces navideñas.
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span>Razón #2 ☕</span>
+                <small>Voltear</small>
+              </div>
+              <div class="flip-back">
+                Los planes sencillos: película, chocolate caliente o platicar hasta tarde.
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <span>Razón #3 ♥</span>
+                <small>Voltear</small>
+              </div>
+              <div class="flip-back">
+                El futuro: querer seguir celebrando muchos años más a tu lado.
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="page-number">6 / 8</span>
+      </section>
+
+      <!-- Hoja 7: Ruleta de planes -->
+      <section class="page">
+        <h2>Ruleta de nuestra próxima cita</h2>
+        <p>¿No sabes qué hacer hoy? Deja que la suerte navideña decida por nosotros.</p>
+        <div id="planBox" class="plan-box">Pulsa el botón para girar 🎲</div>
+        <div style="margin-top: 1.25rem;">
+          <button id="planBtn" class="btn btn-wine" type="button">Girar ruleta de planes</button>
+        </div>
+        <span class="page-number">7 / 8</span>
+      </section>
+
+      <!-- Hoja 8: Buzón secreto para Santa -->
+      <section class="page">
+        <h2>Buzón secreto para Santa 🎅</h2>
+        <p>Escribe un antojo o regalo que quieras esta Navidad y mándalo directo por WhatsApp.</p>
+        <form id="santaForm" class="santa-form">
+          <input id="santaInput" class="santa-input" type="text" placeholder="Ej. unos tacos, un suéter, un abrazo..." required />
+          <button class="btn btn-primary" type="submit">Enviar a Santa</button>
+        </form>
+        <p id="santaResult" class="fun-result" aria-live="polite"></p>
+        <span class="page-number">8 / 8</span>
+      </section>
     </div>
-  </header>
 
-  <main class="container">
-    <section class="card">
-      <h2>Sorpresa interactiva</h2>
-      <p>
-        Haz clic en el botón azul cielo de arriba para descubrir mensajes especiales y vales oficiales (sin letras chiquitas... bueno, casi).
-      </p>
-      <div id="surpriseBox" class="surprise-box" aria-live="polite">
-        <p id="surpriseTag" class="surprise-label">Regalo 1 de 5</p>
-        <p id="surpriseMessage" class="surprise-text"></p>
-      </div>
-    </section>
-
-    <section id="carta" class="card letter">
-      <h2>Para ti en esta Navidad</h2>
-      <p>
-        Gracias por todos lo momentos juntos, por cada risa y por hacer que estar a tu lado se sienta como llegar a casa en una noche fría (aun de lejitos mi amor).
-      </p>
-      <p>
-        Que esta Navidad nos traiga paz, salud, más aventuras juntos y muchísimos momentos épicos para recordar.
-      </p>
-      <p class="signature">Con todo mi amor ♥</p>
-    </section>
-
-    <section class="card">
-      <h2>Nuestra línea de tiempo</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <span class="timeline-year">2025</span>
-          <figure>
-            <img src="2025.jpg" alt="Navidad del año pasado juntos" />
-            <figcaption>El año pasado: el comienzo de tantos recuerdos</figcaption>
-          </figure>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-year">2026</span>
-          <figure>
-            <img src="2026.jpg" alt="Navidad de este año juntos" />
-            <figcaption>Este año: seguimos sumando momentos juntos ♥</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="card fun-card">
-      <h2>Pregunta muy seria de Navidad</h2>
-      <p>¿Aceptas pasar muchas más Navidades conmigo (y darme un abrazo hoy)? 😌</p>
-      <div class="fun-arena" id="funArena">
-        <button id="yesBtn" class="btn btn-wine" type="button">¡Sí, obvio! ♥</button>
-        <button id="noBtn" class="btn btn-no" type="button">No 🙄</button>
-      </div>
-      <p id="funResult" class="fun-result" aria-live="polite"></p>
-    </section>
-
-    <section class="card">
-      <h2>Lo que más me gusta de ti (tócalas)</h2>
-      <div class="flip-grid">
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <span>Razón #1 ✨</span>
-              <small>Toca o pasa el mouse</small>
-            </div>
-            <div class="flip-back">
-              Todo Túuuuuu: Me encantas demasiado.
-            </div>
-          </div>
-        </div>
-
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <span>Razón #2 ☕</span>
-              <small>Toca o pasa el mouse</small>
-            </div>
-            <div class="flip-back">
-              Los planes sencillos contigo: En cualquier lugar pero juntos.
-            </div>
-          </div>
-        </div>
-
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <span>Razón #3 ♥</span>
-              <small>Toca o pasa el mouse</small>
-            </div>
-            <div class="flip-back">
-              El futuro: saber que quiero seguir celebrando muchos años más a tu lado, Te amo demadiado corazón de melón.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="card fun-card">
-      <h2>Ruleta de nuestra próxima cita</h2>
-      <p>¿Qué te gustaria hacer cuando nos veamos? Deja que la suerte navideña decida por nosotros.</p>
-      <div id="planBox" class="plan-box">Pulsa el botón para girar 🎲</div>
-      <div class="btn-group" style="margin-top: 1.25rem;">
-        <button id="planBtn" class="btn btn-wine" type="button">Girar ruleta de planes</button>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Buzón secreto para Santa</h2>
-      <p>Escribe un antojo o regalo que quieras esta Navidad y mándalo directo al Polo Norte.</p>
-      <form id="santaForm" class="santa-form">
-        <input id="santaInput" class="santa-input" type="text" placeholder="Ej. unos tacos, un suéter, un abrazo..." required />
-        <button class="btn btn-primary" type="submit">Enviar a Santa 🎅</button>
-      </form>
-      <p id="santaResult" class="fun-result" aria-live="polite"></p>
-    </section>
+    <!-- Controles del libro -->
+    <nav class="book-nav" aria-label="Navegación de páginas">
+      <button id="prevBtn" class="nav-btn" type="button">‹ Anterior</button>
+      <div class="dots" id="dotsContainer"></div>
+      <button id="nextBtn" class="nav-btn" type="button">Siguiente ›</button>
+    </nav>
   </main>
 
-  <footer class="footer">
-    <p>Hecho con ♥ para ti en esta Navidad</p>
-  </footer>
-
   <script>
+    // Navegación tipo libro
+    const pages = Array.from(document.querySelectorAll(".page"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const dotsContainer = document.getElementById("dotsContainer");
+    let currentPage = 0;
+
+    // Crear puntitos indicadores
+    pages.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.className = "dot" + (i === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Ir a la página ${i + 1}`);
+      dot.addEventListener("click", () => goToPage(i));
+      dotsContainer.appendChild(dot);
+    });
+    const dots = Array.from(dotsContainer.querySelectorAll(".dot"));
+
+    function goToPage(index) {
+      if (index < 0 || index >= pages.length) return;
+      currentPage = index;
+
+      pages.forEach((page, i) => {
+        page.classList.remove("active", "prev", "next");
+        if (i === currentPage) {
+          page.classList.add("active");
+        } else if (i < currentPage) {
+          page.classList.add("prev");
+        } else {
+          page.classList.add("next");
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentPage);
+      });
+
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === pages.length - 1;
+    }
+
+    prevBtn.addEventListener("click", () => goToPage(currentPage - 1));
+    nextBtn.addEventListener("click", () => goToPage(currentPage + 1));
+
+    // Flechas del teclado en portátil
+    document.addEventListener("keydown", (e) => {
+      if (document.activeElement.tagName === "INPUT") return;
+      if (e.key === "ArrowRight") goToPage(currentPage + 1);
+      if (e.key === "ArrowLeft") goToPage(currentPage - 1);
+    });
+
+    // Deslizar con el dedo en celular (swipe)
+    let touchStartX = 0;
+    const book = document.getElementById("book");
+    book.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    book.addEventListener("touchend", (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) goToPage(currentPage + 1);
+        else goToPage(currentPage - 1);
+      }
+    }, { passive: true });
+
+    goToPage(0);
+
     // Explosión de confeti/emojis
     function launchConfetti(originEl) {
       const rect = originEl.getBoundingClientRect();
@@ -653,29 +896,29 @@
 
     // Sorpresas interactivas
     const surprises = [
-      "Vale por una cobija de tigre jeje (Espero te guste).",
-      "Vale por unos tacos.",
-      "Vale por nadar 22km amor (solo asi podras jubilarte 😂).",
+      "Vale por un abrazo largo y chocolate caliente (o tu bebida favorita).",
+      "Vale por una noche de películas elegidas por ti sin quejas ni dormirse.",
+      "Vale por ganar una discusión automáticamente (válido 1 vez, no acumulable 😂).",
       "Gracias por ser mi persona favorita en esta Navidad y en todo el año.",
-      "Vale por muchos momentos juntos para estrenar el año nuevo."
+      "Vale por un plan especial juntos para estrenar el año nuevo."
     ];
 
-    let index = 0;
+    let sIndex = 0;
     const btn = document.getElementById("dynamicBtn");
     const box = document.getElementById("surpriseBox");
     const tag = document.getElementById("surpriseTag");
     const msg = document.getElementById("surpriseMessage");
 
     btn.addEventListener("click", () => {
-      msg.textContent = surprises[index];
-      tag.textContent = `Sorpresa ${index + 1} de ${surprises.length}`;
+      msg.textContent = surprises[sIndex];
+      tag.textContent = `Sorpresa ${sIndex + 1} de ${surprises.length}`;
       box.classList.add("visible");
       launchConfetti(btn);
 
-      index = (index + 1) % surprises.length;
-      btn.textContent = index === 0
+      sIndex = (sIndex + 1) % surprises.length;
+      btn.textContent = sIndex === 0
         ? "Ver otra sorpresa 🎄"
-        : `Siguiente regalo (${index + 1}/${surprises.length}) ✨`;
+        : `Siguiente regalo (${sIndex + 1}/${surprises.length}) ✨`;
     });
 
     // Juego del botón que se escapa
@@ -707,12 +950,12 @@
 
     // Ruleta de planes
     const plans = [
-      "🌮 Noche de tacos ",
-      "🎬 Pelicula con papitas",
+      "🌮 Noche de tacos y plática hasta tarde",
+      "🎬 Maratón de películas con cobijas y palomitas",
       "☕ Ir por un café o chocolate caliente",
-      "🧩 Tomar mucho Ponche",
-      "🚶 Ser Robado y no dejarte ir ",
-      "🍕 Comer mas jejej"
+      "🧩 Armar un rompecabezas o jugar juegos de mesa",
+      "🚶 Caminata tranquila para ver las luces de Navidad",
+      "🍕 Pizza casera y elegir la música por turnos"
     ];
     const planBtn = document.getElementById("planBtn");
     const planBox = document.getElementById("planBox");
@@ -721,8 +964,7 @@
       planBtn.disabled = true;
       let ticks = 0;
       const interval = setInterval(() => {
-        const temp = plans[Math.floor(Math.random() * plans.length)];
-        planBox.textContent = temp;
+        planBox.textContent = plans[Math.floor(Math.random() * plans.length)];
         ticks++;
         if (ticks >= 12) {
           clearInterval(interval);
@@ -732,7 +974,7 @@
       }, 90);
     });
 
-    // Buzón secreto para Santa -> Abre WhatsApp
+    // Buzón secreto para Santa -> WhatsApp
     const santaForm = document.getElementById("santaForm");
     const santaInput = document.getElementById("santaInput");
     const santaResult = document.getElementById("santaResult");
@@ -742,7 +984,7 @@
       const wish = santaInput.value.trim();
       if (!wish) return;
 
-      const tuNumero = "7295984925"; // <-- Cambia por tu número real (sin + ni espacios)
+      const tuNumero = "521234567890"; // <-- Cambia por tu número real (sin + ni espacios)
       const mensaje = encodeURIComponent(`🎅 Carta para Santa:\nMi deseo de Navidad es: ${wish}`);
       const urlWhatsApp = `https://wa.me/${tuNumero}?text=${mensaje}`;
 
