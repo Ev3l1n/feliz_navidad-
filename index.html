@@ -169,6 +169,17 @@
       transform: scale(0.96);
     }
 
+    .btn-wine {
+      background-color: var(--wine);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(109, 16, 43, 0.25);
+    }
+
+    .btn-wine:hover {
+      background-color: var(--wine-light);
+      transform: translateY(-2px);
+    }
+
     .container {
       width: 100%;
       max-width: 880px;
@@ -328,18 +339,6 @@
       flex-wrap: wrap;
     }
 
-    .btn-yes {
-      background-color: var(--wine);
-      color: #ffffff;
-      box-shadow: 0 8px 18px rgba(109, 16, 43, 0.25);
-      z-index: 2;
-    }
-
-    .btn-yes:hover {
-      background-color: var(--wine-light);
-      transform: scale(1.06);
-    }
-
     .btn-no {
       background-color: var(--sky-soft);
       color: var(--wine-dark);
@@ -354,17 +353,109 @@
       min-height: 1.5rem;
     }
 
-    .reasons {
-      list-style: none;
+    /* Tarjetas que se voltean (Flip 3D) */
+    .flip-grid {
       display: grid;
-      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
     }
 
-    .reasons li {
-      background-color: #f0f9ff;
-      border-left: 4px solid var(--wine);
-      padding: 0.85rem 1rem;
-      border-radius: 0 12px 12px 0;
+    .flip-card {
+      background-color: transparent;
+      height: 155px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card:hover .flip-inner,
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      border: 1px solid var(--border);
+    }
+
+    .flip-front {
+      background: linear-gradient(135deg, var(--wine) 0%, var(--wine-light) 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .flip-front small {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: var(--sky-soft);
+      margin-top: 0.35rem;
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, #f0f9ff 0%, #fdf2f5 100%);
+      color: var(--wine-dark);
+      transform: rotateY(180deg);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    /* Ruleta de planes */
+    .plan-box {
+      margin-top: 1.25rem;
+      padding: 1.25rem;
+      border-radius: 16px;
+      background-color: var(--sky-soft);
+      border: 2px dashed var(--sky-deep);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--wine-dark);
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Buzón secreto para Santa */
+    .santa-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .santa-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.85rem 1.1rem;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      font-size: 1rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .santa-input:focus {
+      border-color: var(--sky-deep);
     }
 
     .footer {
@@ -374,7 +465,6 @@
       font-size: 0.92rem;
     }
 
-    /* Adaptación para tablets pequeñas y celulares */
     @media (max-width: 680px) {
       .timeline {
         grid-template-columns: 1fr;
@@ -460,19 +550,70 @@
       <h2>Pregunta muy seria de Navidad</h2>
       <p>¿Aceptas pasar muchas más Navidades conmigo (y darme un abrazo hoy)? 😌</p>
       <div class="fun-arena" id="funArena">
-        <button id="yesBtn" class="btn btn-yes" type="button">¡Sí, obvio! ♥</button>
+        <button id="yesBtn" class="btn btn-wine" type="button">¡Sí, obvio! ♥</button>
         <button id="noBtn" class="btn btn-no" type="button">No 🙄</button>
       </div>
       <p id="funResult" class="fun-result" aria-live="polite"></p>
     </section>
 
     <section class="card">
-      <h2>Lo que más me gusta de pasar la Navidad contigo</h2>
-      <ul class="reasons">
-        <li><strong>Tu sonrisa:</strong> Ilumina más que cualquier serie de luces navideñas.</li>
-        <li><strong>Los planes sencillos:</strong> Una película, chocolate caliente o platicar hasta tarde.</li>
-        <li><strong>El futuro:</strong> Saber que quiero seguir celebrando muchos años más a tu lado.</li>
-      </ul>
+      <h2>Lo que más me gusta de ti (tócalas)</h2>
+      <div class="flip-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span>Razón #1 ✨</span>
+              <small>Toca o pasa el mouse</small>
+            </div>
+            <div class="flip-back">
+              Tu sonrisa: ilumina más que cualquier serie de luces navideñas.
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span>Razón #2 ☕</span>
+              <small>Toca o pasa el mouse</small>
+            </div>
+            <div class="flip-back">
+              Los planes sencillos contigo: una película, chocolate caliente o platicar hasta tarde.
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span>Razón #3 ♥</span>
+              <small>Toca o pasa el mouse</small>
+            </div>
+            <div class="flip-back">
+              El futuro: saber que quiero seguir celebrando muchos años más a tu lado.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card fun-card">
+      <h2>Ruleta de nuestra próxima cita</h2>
+      <p>¿No sabes qué hacer hoy? Deja que la suerte navideña decida por nosotros.</p>
+      <div id="planBox" class="plan-box">Pulsa el botón para girar 🎲</div>
+      <div class="btn-group" style="margin-top: 1.25rem;">
+        <button id="planBtn" class="btn btn-wine" type="button">Girar ruleta de planes</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Buzón secreto para Santa</h2>
+      <p>Escribe un antojo o regalo que quieras esta Navidad y mándalo directo al Polo Norte.</p>
+      <form id="santaForm" class="santa-form">
+        <input id="santaInput" class="santa-input" type="text" placeholder="Ej. unos tacos, un suéter, un abrazo..." required />
+        <button class="btn btn-primary" type="submit">Enviar a Santa 🎅</button>
+      </form>
+      <p id="santaResult" class="fun-result" aria-live="polite"></p>
     </section>
   </main>
 
@@ -481,7 +622,7 @@
   </footer>
 
   <script>
-    // Función de explosión de confeti/emojis
+    // Explosión de confeti/emojis
     function launchConfetti(originEl) {
       const rect = originEl.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
@@ -562,6 +703,56 @@
       funResult.textContent = "¡Sabía que dirías que sí! Trato hecho, ya no hay devoluciones 😂♥";
       launchConfetti(yesBtn);
       noBtn.style.display = "none";
+    });
+
+    // Ruleta de planes
+    const plans = [
+      "🌮 Noche de tacos y plática hasta tarde",
+      "🎬 Maratón de películas con cobijas y palomitas",
+      "☕ Ir por un café o chocolate caliente",
+      "🧩 Armar un rompecabezas o jugar juegos de mesa",
+      "🚶 Caminata tranquila para ver las luces de Navidad",
+      "🍕 Pizza casera y elegir la música por turnos"
+    ];
+    const planBtn = document.getElementById("planBtn");
+    const planBox = document.getElementById("planBox");
+
+    planBtn.addEventListener("click", () => {
+      planBtn.disabled = true;
+      let ticks = 0;
+      const interval = setInterval(() => {
+        const temp = plans[Math.floor(Math.random() * plans.length)];
+        planBox.textContent = temp;
+        ticks++;
+        if (ticks >= 12) {
+          clearInterval(interval);
+          planBtn.disabled = false;
+          launchConfetti(planBtn);
+        }
+      }, 90);
+    });
+
+    // Buzón secreto para Santa -> Abre WhatsApp
+    const santaForm = document.getElementById("santaForm");
+    const santaInput = document.getElementById("santaInput");
+    const santaResult = document.getElementById("santaResult");
+
+    santaForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const wish = santaInput.value.trim();
+      if (!wish) return;
+
+      const tuNumero = "521234567890"; // <-- Cambia por tu número real (sin + ni espacios)
+      const mensaje = encodeURIComponent(`🎅 Carta para Santa:\nMi deseo de Navidad es: ${wish}`);
+      const urlWhatsApp = `https://wa.me/${tuNumero}?text=${mensaje}`;
+
+      santaResult.textContent = "¡Listo! Abriendo WhatsApp para mandar tu carta al Polo Norte... 🎄";
+      launchConfetti(santaForm);
+      santaInput.value = "";
+
+      setTimeout(() => {
+        window.open(urlWhatsApp, "_blank");
+      }, 900);
     });
 
     // Copos de nieve
