@@ -230,11 +230,49 @@
       color: var(--wine);
     }
 
-    .gallery {
+    /* Línea de tiempo (2 años) */
+    .timeline {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-top: 1.5rem;
+      position: relative;
+      align-items: start;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 1.15rem;
+      left: 25%;
+      right: 25%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--wine), var(--sky-deep));
+      border-radius: 999px;
+      z-index: 0;
+    }
+
+    .timeline-item {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .timeline-year {
+      display: inline-block;
+      background-color: var(--wine);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.35rem 1.1rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(109, 16, 43, 0.25);
+    }
+
+    .timeline-item:last-child .timeline-year {
+      background-color: var(--sky-deep);
     }
 
     figure {
@@ -242,20 +280,33 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
+      text-align: left;
     }
 
     figure img {
       width: 100%;
-      height: 190px;
+      height: 240px;
       object-fit: cover;
       display: block;
     }
 
     figcaption {
-      padding: 0.75rem 0.9rem;
-      font-size: 0.9rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
       color: var(--wine-dark);
       font-weight: 500;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .timeline {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .timeline::before {
+        display: none;
+      }
     }
 
     .reasons {
@@ -281,6 +332,9 @@
 </head>
 <body>
   <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- Audio MP3 en la raíz del repositorio -->
+  <audio id="bgMusic" src="navidad.mp3" loop preload="auto"></audio>
 
   <header class="hero">
     <div class="hero-content">
@@ -324,20 +378,23 @@
     </section>
 
     <section class="card">
-      <h2>Postales de Navidad</h2>
-      <div class="gallery">
-        <figure>
-          <img src="img/arbol-navidad.jpg" alt="Árbol de Navidad con luces cálidas" />
-          <figcaption>Luces cálidas y deseos juntos</figcaption>
-        </figure>
-        <figure>
-          <img src="img/regalo-rojo.jpg" alt="Caja de regalo navideña con cinta" />
-          <figcaption>Un detalle pensado para ti</figcaption>
-        </figure>
-        <figure>
-          <img src="img/luces-calidas.jpg" alt="Decoración navideña acogedora" />
-          <figcaption>Noches tranquilas a tu lado</figcaption>
-        </figure>
+      <h2>Nuestra línea de tiempo</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-year">2025</span>
+          <figure>
+            <img src="2025.jpg" alt="Navidad del año pasado juntos" />
+            <figcaption>El año pasado: el comienzo de tantos recuerdos</figcaption>
+          </figure>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-year">2026</span>
+          <figure>
+            <img src="2026.jpg" alt="Navidad de este año juntos" />
+            <figcaption>Este año: seguimos sumando momentos juntos ♥</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -398,62 +455,16 @@
       snowContainer.appendChild(flake);
     }
 
-    // Canción navideña ("Noche de Paz" con Web Audio API, sin archivos externos)
+    // Reproductor MP3
+    const bgMusic = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
-    let audioCtx = null;
-    let isPlaying = false;
-    let loopTimer = null;
-
-    const melody = [
-      // [frecuencia en Hz, duración en segundos]
-      [392.00, 0.6], [440.00, 0.25], [392.00, 0.45], [329.63, 1.1],
-      [392.00, 0.6], [440.00, 0.25], [392.00, 0.45], [329.63, 1.1],
-      [587.33, 0.85], [587.33, 0.4], [493.88, 1.1],
-      [523.25, 0.85], [523.25, 0.4], [392.00, 1.1],
-      [440.00, 0.8], [440.00, 0.4], [523.25, 0.6], [493.88, 0.25], [440.00, 0.45],
-      [392.00, 0.6], [440.00, 0.25], [392.00, 0.45], [329.63, 1.1]
-    ];
-
-    function playMelody() {
-      if (!isPlaying) return;
-      let startTime = audioCtx.currentTime + 0.05;
-      let totalDuration = 0;
-
-      melody.forEach(([freq, dur]) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, startTime);
-
-        gain.gain.setValueAtTime(0.001, startTime);
-        gain.gain.exponentialRampToValueAtTime(0.14, startTime + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.001, startTime + dur - 0.03);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(startTime);
-        osc.stop(startTime + dur);
-
-        startTime += dur;
-        totalDuration += dur;
-      });
-
-      loopTimer = setTimeout(playMelody, totalDuration * 1000);
-    }
 
     musicBtn.addEventListener("click", () => {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (!isPlaying) {
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        isPlaying = true;
+      if (bgMusic.paused) {
+        bgMusic.play();
         musicBtn.textContent = "⏸ Pausar canción";
-        playMelody();
       } else {
-        isPlaying = false;
-        clearTimeout(loopTimer);
-        audioCtx.suspend();
+        bgMusic.pause();
         musicBtn.textContent = "🎵 Poner canción navideña";
       }
     });
